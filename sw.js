@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-panels-v9';
+const CACHE_NAME = 'solar-panels-v10';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const ASSETS_TO_CACHE = [
@@ -14,11 +14,19 @@ const ASSETS_TO_CACHE = [
     'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap'
 ];
 
-// تثبيت الـ Service Worker وحفظ الملفات الأساسية في الكاش
+// تثبيت الـ Service Worker وحفظ الملفات الأساسية وملفات الخطوط في الكاش
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(ASSETS_TO_CACHE);
+            return cache.addAll(ASSETS_TO_CACHE).then(() =>
+                fetch('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap')
+                    .then(r => r.text())
+                    .then(css => {
+                        const fontUrls = css.match(/https:\/\/fonts\.gstatic\.com\/[^)]+/g);
+                        return fontUrls ? cache.addAll(fontUrls) : null;
+                    })
+                    .catch(() => {})
+            );
         }).then(() => self.skipWaiting())
     );
 });
@@ -38,10 +46,29 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// استراتيجية Network-First مع مهلة 3 ثوانٍ والرجوع للكاش عند التأخير أو الأوفلاين
+// استراتيجية التشغيل المحلي الفوري لصفحات التنقل + Network-First بمهلة 3 ثوانٍ لبقية الموارد
 self.addEventListener('fetch', (event) => {
     // تتجاهل الطلبات الخارجية مثل APIs أو روابط تحليلات الزيارات وتسمح بملفات الخطوط
-    if (event.request.method !== 'GET' || (!event.request.url.startsWith(self.location.origin) && !event.request.url.startsWith('https://fonts.googleapis.com') && !event.request.url.startsWith('https://fonts.gstatic.com'))) {
+    const isGoogleFont = event.request.url.startsWith('https://fonts.googleapis.com') || event.request.url.startsWith('https://fonts.gstatic.com');
+    if (event.request.method !== 'GET' || (!event.request.url.startsWith(self.location.origin) && !isGoogleFont)) {
+        return;
+    }
+
+    if (event.request.mode === 'navigate') {
+        const reqPath = new URL(event.request.url).pathname;
+        const cacheKey = reqPath === '/' ? '/index.html' : reqPath;
+        event.respondWith(
+            caches.match(cacheKey).then((cached) => {
+                const net = fetch(event.request).then((res) => {
+                    if (res && res.status === 200) {
+                        const clone = res.clone();
+                        caches.open(CACHE_NAME).then((c) => c.put(cacheKey, clone));
+                    }
+                    return res;
+                }).catch(() => cached || caches.match('/index.html'));
+                return cached || net;
+            })
+        );
         return;
     }
 
@@ -51,6 +78,7 @@ self.addEventListener('fetch', (event) => {
 
             // مؤقت المهلة (3 ثوانٍ)
             const timeoutId = setTimeout(() => {
+                if (isTimedOut) return;
                 isTimedOut = true;
                 caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
                     if (cachedResponse) {
@@ -92,4 +120,11 @@ self.addEventListener('fetch', (event) => {
             });
         })
     );
+});
+
+// استقبال أمر تخطي الانتظار لتفعيل التحديث فوراً عند الحاجة
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    }
 });
