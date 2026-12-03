@@ -1,20 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <!-- الرئيسية: حاسبة الألواح الشمسية -->
     <url>
         <loc>https://panels.solartoolspro.com/</loc>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://panels.solartoolspro.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://panels.solartoolspro.com/?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://panels.solartoolspro.com/"/>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <!-- من نحن -->
     <url>
         <loc>https://panels.solartoolspro.com/about.html</loc>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://panels.solartoolspro.com/about.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://panels.solartoolspro.com/about.html?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://panels.solartoolspro.com/about.html"/>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
     </url>
     <!-- سياسة الخصوصية -->
     <url>
         <loc>https://panels.solartoolspro.com/privacy.html</loc>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://panels.solartoolspro.com/privacy.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://panels.solartoolspro.com/privacy.html?lang=en"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://panels.solartoolspro.com/privacy.html"/>
         <changefreq>monthly</changefreq>
         <priority>0.3</priority>
     </url>

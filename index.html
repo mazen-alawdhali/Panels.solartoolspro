@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); if (p === 'ar' || p === 'en') localStorage.setItem('solar_panel_lang', p); if ((p || localStorage.getItem('solar_panel_lang')) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Solar Panels Calculator | Battery Charging Panel Sizing'; } }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة الألواح الشمسية | حساب عدد الألواح لشحن البطاريات</title>
     
     <!-- إعدادات SEO الاحترافية والكلمات المفتاحية -->
     <meta name="description" content="حاسبة الألواح الشمسية (حاسبة الألواح): أداة هندسية دقيقة لحساب عدد الألواح اللازمة لشحن بطاريات الليثيوم والجل، وحساب زمن الشحن الفعلي وتيار المنظومة.">
-    <meta name="keywords" content="حاسبة الألواح الشمسية, حاسبة الألواح, كم لوح للبطارية, حساب عدد الألواح الشمسية, حاسبة شحن البطاريات, زمن الشحن الفعلي, تيار الشحن المتوقع, طاقة شمسية اليمن, بطاريات ليثيوم, Solar Panels Calculator, Solar Panel Sizing, Charging Time, Solar Energy Tool">
+    <meta name="keywords" content="حاسبة الألواح الشمسية, حاسبة الألواح, كم لوح للبطارية, حساب عدد الألواح الشمسية, حاسبة شحن البطاريات, زمن الشحن الفعلي, تيار الشحن المتوقع, طاقة شمسية اليمن, بطاريات ليثيوم, Solar Panels Calculator, Panels Calc, How Many Solar Panels to Charge Battery, Battery Charging Solar Calculator, Off-Grid Solar Panel Sizing, Lithium Battery Solar Charging, PV Array Sizing Tool, Solar Charge Time Calculator"> <link rel="alternate" hreflang="ar" href="https://panels.solartoolspro.com/"> <link rel="alternate" hreflang="en" href="https://panels.solartoolspro.com/?lang=en"> <link rel="alternate" hreflang="x-default" href="https://panels.solartoolspro.com/">
     
     <!-- Open Graph Social Tags -->
     <meta property="og:title" content="حاسبة الألواح الشمسية الاحترافية ⚡">
@@ -42,7 +42,7 @@
     </script>
     
     <!-- إعدادات PWA والأيقونات -->
-    <link rel="manifest" href="site.webmanifest">
+    <link rel="manifest" id="appManifest" href="site.webmanifest"> <script>window.updateAppManifest = function(lang) { const el = document.getElementById('appManifest'); if (!el) return; if (lang === 'en') { const b = window.location.href; const m = { name: "Solar Panels Calculator", short_name: "Panels Calc", description: "Precision engineering tool to calculate the number of solar panels required to charge lithium and gel batteries based on battery capacity, Depth of Discharge (DoD), peak sun hours, and system efficiency.", start_url: new URL('./?lang=en', b).href, display: "standalone", background_color: "#0f172a", theme_color: "#010306", orientation: "portrait", icons: [{ src: new URL('web-app-manifest-192x192.png', b).href, sizes: "192x192", type: "image/png", purpose: "any maskable" }, { src: new URL('web-app-manifest-512x512.png', b).href, sizes: "512x512", type: "image/png", purpose: "any maskable" }] }; el.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(m))); } else { el.setAttribute('href', 'site.webmanifest'); } }; if (document.documentElement.lang === 'en') window.updateAppManifest('en');</script>
     <meta name="theme-color" content="#1e3a8a">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -849,7 +849,7 @@
 
         function applyLanguage() {
             const t = dict[currentLang];
-            document.documentElement.lang = currentLang;
+            document.documentElement.lang = currentLang; document.title = currentLang === 'en' ? 'Solar Panels Calculator | Battery Charging Panel Sizing' : 'حاسبة الألواح الشمسية | حساب عدد الألواح لشحن البطاريات'; if (window.updateAppManifest) window.updateAppManifest(currentLang);
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('.visitor-counter svg').forEach(s => s.style.transform = currentLang === 'ar' ? 'scaleX(-1)' : 'scaleX(1)');
             document.getElementById('langBtn').innerText = currentLang === 'ar' ? '🌐 EN' : '🌐 AR';
             
@@ -1199,7 +1199,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=update10')
+                navigator.serviceWorker.register('sw.js?v=update11')
                     .then(registration => {
                         console.log('SW Registered successfully');
                     })
