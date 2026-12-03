@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-panels-v11';
+const CACHE_NAME = 'solar-panels-v12';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const ASSETS_TO_CACHE = [
