@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); if (p === 'ar' || p === 'en') localStorage.setItem('solar_panel_lang', p); if ((p || localStorage.getItem('solar_panel_lang')) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Solar Panels Calculator | Battery Charging Panel Sizing'; } }</script>
+    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); if (p === 'ar' || p === 'en') localStorage.setItem('solar_panel_lang', p); if ((p || localStorage.getItem('solar_panel_lang')) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Solar Panels Calculator | Battery Charging Panel Sizing'; } if (p === 'en') { window.addEventListener('DOMContentLoaded', function(){ var c=document.getElementById('canonicalLink'); if(c) c.setAttribute('href','https://panels.solartoolspro.com/?lang=en'); var o=document.getElementById('ogUrl'); if(o) o.setAttribute('content','https://panels.solartoolspro.com/?lang=en'); }); } }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة الألواح الشمسية | حساب عدد الألواح لشحن البطاريات</title>
     
@@ -13,7 +13,7 @@
     <meta property="og:title" content="حاسبة الألواح الشمسية الاحترافية ⚡">
     <meta property="og:description" content="أداة هندسية دقيقة لحساب عدد الألواح الشمسية اللازمة لشحن بطاريات الليثيوم والجل بكفاءة عالية للمشاريع السكنية والتجارية.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://panels.solartoolspro.com/">
+    <meta id="ogUrl" property="og:url" content="https://panels.solartoolspro.com/">
     <meta property="og:image" content="https://panels.solartoolspro.com/preview.png">
     
     <!-- Twitter Card Tags -->
@@ -22,7 +22,7 @@
     <meta name="twitter:description" content="أداة هندسية دقيقة لحساب عدد الألواح الشمسية اللازمة لشحن بطاريات الليثيوم والجل بكفاءة عالية.">
     <meta name="twitter:image" content="https://panels.solartoolspro.com/preview.png">
     
-    <link rel="canonical" href="https://panels.solartoolspro.com/">
+    <link id="canonicalLink" rel="canonical" href="https://panels.solartoolspro.com/">
     
     <!-- Structured Data Schema (JSON-LD) -->
     <script type="application/ld+json">
@@ -34,6 +34,10 @@
       "description": "حاسبة الألواح الشمسية الاحترافية لحساب عدد الألواح المطلوبة لشحن بطاريات الليثيوم والجل بناءً على سعة البطارية، ساعات ذروة الشمس، وكفاءة المنطقة الجغرافية.",
       "applicationCategory": "EngineeringApplication", "url": "https://panels.solartoolspro.com/", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "browserRequirements": "Requires JavaScript. Requires HTML5.", "inLanguage": ["ar", "en"],
       "operatingSystem": "All",
+      "applicationSubCategory": "Solar Energy Calculator",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.mazen.Solar.Panel.Calc"
+      ],
       "author": {
         "@type": "Person",
         "name": "م. مازن العوذلي"
