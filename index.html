@@ -577,7 +577,7 @@
                         <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideMild">● المناطق المعتدلة (الافتراضي): 85%</div>
                         <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideHot">● المناطق الحارة والمغبرة: 75%</div>
                         <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideCustom">● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.</div>
-                        <div style="margin-bottom: 8px; color: #e2e8f0;" data-i18n="effGuideBattery">● حسب البطارية: الليثيوم 85% | الجل والأسيد 75%-80%</div>
+                        <div style="margin-bottom: 8px; color: #e2e8f0; line-height: 1.65;" data-i18n="effGuideBattery"><b style="color: #ffffff;">● حسب نوع البطارية:</b><br>الليثيوم:<br><bdi dir="ltr">85%</bdi><br>الجل والأسيد:<br><bdi dir="ltr">75%</bdi> - <bdi dir="ltr">80%</bdi></div>
                         <div style="font-size: 10.5px; color: #94a3b8; line-height: 1.5;" data-i18n="effGuideNote">💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.</div>
                     </div>
                     <input type="text" inputmode="numeric" id="efficiencyValue" placeholder="85%" value="85%" lang="en" onfocus="formatEffInput(this, true)" onblur="formatEffInput(this, false)">
@@ -729,7 +729,7 @@
                 unitLabel: "وحدة القياس:", kwh: "كيلوواط (kWh)", wh: "واط (Wh)", ah: "أمبير (Ah)", 
                 sysVoltage: "جهد المنظومة (V):", v12: "12 فولت", v24: "24 فولت", v48: "48 فولت", 
                 panelPower: "قدرة اللوح الواحد (W):", sunHours: "ساعات ذروة الشمس:", 
-                effLabelText: "كفاءة منظومة الشحن:", effGuideTitle: "دليل كفاءة المنظومة", effGuideMild: "● المناطق المعتدلة (الافتراضي): 85%", effGuideHot: "● المناطق الحارة والمغبرة: 75%", effGuideCustom: "● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.", effGuideBattery: "● حسب البطارية: الليثيوم 85% | الجل والأسيد 75%-80%", effGuideNote: "💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.",
+                effLabelText: "كفاءة منظومة الشحن:", effGuideTitle: "دليل كفاءة المنظومة", effGuideMild: "● المناطق المعتدلة (الافتراضي): 85%", effGuideHot: "● المناطق الحارة والمغبرة: 75%", effGuideCustom: "● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.", effGuideBattery: '<b style="color: #ffffff;">● حسب نوع البطارية:</b><br>الليثيوم:<br><bdi dir="ltr">85%</bdi><br>الجل والأسيد:<br><bdi dir="ltr">75%</bdi> - <bdi dir="ltr">80%</bdi>', effGuideNote: "💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.",
                 dodLabelText: "نسبة تفريغ البطارية (DoD):",
                 dodGuideTitle: "دليل نسبة التفريغ (DoD)",
                 dodGuideLithiumTitle: "نسبة التفريغ الموصى بها لبطارية الليثيوم :",
@@ -766,7 +766,7 @@
                 unitLabel: "Measurement Unit:", kwh: "Kilowatts (kWh)", wh: "Watts (Wh)", ah: "Amperes (Ah)", 
                 sysVoltage: "System Voltage (V):", v12: "12 Volts", v24: "24 Volts", v48: "48 Volts", 
                 panelPower: "Single Panel Power (W):", sunHours: "Peak Sun Hours:", 
-                effLabelText: "System Efficiency:", effGuideTitle: "Efficiency Guide", effGuideMild: "● Mild Regions (Default): 85%", effGuideHot: "● Hot & Dusty Regions: 75%", effGuideCustom: "● Custom (Advanced): Manual input for estimated losses.", effGuideBattery: "● By Battery Type: Lithium 85% | Gel & Acid 75%-80%", effGuideNote: "💡 Note: Efficiency accounts for heat, wiring, and controller losses.",
+                effLabelText: "System Efficiency:", effGuideTitle: "Efficiency Guide", effGuideMild: "● Mild Regions (Default): 85%", effGuideHot: "● Hot & Dusty Regions: 75%", effGuideCustom: "● Custom (Advanced): Manual input for estimated losses.", effGuideBattery: '<b style="color: #ffffff;">● By Battery Type:</b><br>Lithium:<br>85%<br>Gel & Acid:<br>75% - 80%', effGuideNote: "💡 Note: Efficiency accounts for heat, wiring, and controller losses.",
                 dodLabelText: "Battery DoD Rate:",
                 dodGuideTitle: "Depth of Discharge (DoD) Guide",
                 dodGuideLithiumTitle: "Recommended DoD for Lithium batteries:",
@@ -1182,7 +1182,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=update13')
+                navigator.serviceWorker.register('sw.js?v=update14')
                     .then(registration => {
                         console.log('SW Registered successfully');
                     })
