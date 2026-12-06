@@ -148,17 +148,21 @@
         <ul class="features-list" id="featuresList">
             <li><strong>مرونة وحدات القياس (kWh / Wh / Ah):</strong> إمكانية إدخال سعة البطاريات بالوحدة المفضلة لديك سواءً بالكيلوواط (kWh)، أو الواط (Wh)، أو الأمبير-ساعة (Ah) مع ربط ديناميكي بجهد المنظومة.</li>
             <li><strong>حساب دقيق لعدد الألواح:</strong> تحديد العدد الفعلي للألواح الشمسية اللازمة لشحن بطارية واحدة أو بنك بطاريات بالكامل.</li>
-            <li><strong>الربط مع نسبة تفريغ البطارية (DoD):</strong> مراعاة نسبة التفريغ الفعلي (مثل 80% أو 90% أو التفريغ الجزئي)؛ حيث يتكيف عدد الألواح المطلوبة آلياً تبعاً لكمية الطاقة المسحوبة والمراد إعادة تعويضها.</li>
+            <li><strong>الربط مع نسبة تفريغ البطارية (DoD):</strong> مراعاة نسبة التفريغ الفعلي لبطاريات الليثيوم (80%–100%) والجل والأسيد (50%) عبر دليل إرشادي مدمج؛ حيث يتكيف عدد الألواح آلياً لتعويض الطاقة المسحوبة.</li>
             <li><strong>تحديد القدرة الإجمالية (بالواط):</strong> احتساب القدرة بالواط لتأمين تيار الشحن المناسب لمنظم الشحن (MPPT) وساعات ذروة الشمس المتاحة.</li>
             <li><strong>العمل بدون إنترنت (Offline First):</strong> تصميم خفيف وسريع يعمل بفاعلية كاملة دون الحاجة لاتصال بالشبكة لضمان الاستخدام الميداني الفوري.</li>
             <li><strong>واجهة ثنائية اللغة (عربي / إنجليزي):</strong> دعم كامل ومباشر للغتين العربية والإنجليزية لتوفير تجربة استخدام مرنة واحترافية للمهندسين والفنيين.</li>
+            <li><strong>حساب زمن الشحن والسعة الكلية:</strong> عرض إجمالي السعة التخزينية للبنك وزمن الشحن التقريبي بالساعات والدقائق مع مراعاة تباطؤ الشحن/الـ BMS حسب نوع البطارية.</li>
+            <li><strong>كفاءة المنظومة والدليل الإرشادي:</strong> ضبط يدوي مرن لكفاءة الشحن (1%–100%) مع دليل إرشادي مدمج حسب المناخ (85% للمعتدلة، 75% للحارة) ونوع البطارية.</li>
+            <li><strong>تنبيهات السلامة الهندسية للجهد:</strong> تحذيرات تلقائية عند تجاوز السعة الآمنة على أنظمة 12V و24V لتفادي التيارات العالية وسخونة الكابلات.</li>
+            <li><strong>مشاركة النتيجة كصورة والحفظ التلقائي:</strong> توليد بطاقة نتائج تصميمية (PNG) جاهزة للمشاركة أو الحفظ، مع حفظ آخر المدخلات تلقائياً.</li>
         </ul>
     </div>
 
     <!-- قسم إخلاء المسؤولية -->
     <div class="content-section">
         <div class="section-title" id="sec3Title">⚠️ تنبيه وإخلاء مسؤولية قانونية</div>
-        <div class="text-block" id="sec3Text">💡 <strong>تنبيه هام:</strong> هذه النتائج <strong>تقديرية</strong> لمساعدة الفنيين والمستخدمين في التخطيط المبدئي لشحن البطاريات فقط. لتصميم وتغذية الأحمال المنزلية يمكنك استخدام <a href="https://calc.solartoolspro.com" target="_blank" style="color: #38bdf8; text-decoration: underline;">حاسبة الطاقة الشمسية الذكية</a>. مع ضرورة استشارة مهندس أو فني متخصص للتركيب الميداني.</div>
+        <div class="text-block" id="sec3Text">💡 <strong>تنبيه هام:</strong> هذه النتائج <strong>تقديرية</strong> لمساعدة الفنيين والمستخدمين في التخطيط المبدئي لشحن البطاريات فقط. لتصميم وتغذية الأحمال المنزلية يمكنك استخدام <a href="https://calc.solartoolspro.com?lang=ar" target="_blank" style="color: #38bdf8; text-decoration: underline;">حاسبة الطاقة الشمسية</a>. مع ضرورة استشارة مهندس أو فني متخصص للتركيب الميداني.</div>
     </div>
 
     <!-- بطاقة المطور -->
@@ -197,13 +201,17 @@ const i18n = {
         features: [
             '<strong>مرونة وحدات القياس (kWh / Wh / Ah):</strong> إمكانية إدخال سعة البطاريات بالوحدة المفضلة لديك سواءً بالكيلوواط (kWh)، أو الواط (Wh)، أو الأمبير-ساعة (Ah) مع ربط ديناميكي بجهد المنظومة.',
             '<strong>حساب دقيق لعدد الألواح:</strong> تحديد العدد الفعلي للألواح الشمسية اللازمة لشحن بطارية واحدة أو بنك بطاريات بالكامل.',
-            '<strong>الربط مع نسبة تفريغ البطارية (DoD):</strong> مراعاة نسبة التفريغ الفعلي (مثل 80% أو 90% أو التفريغ الجزئي)؛ حيث يتكيف عدد الألواح المطلوبة آلياً تبعاً لكمية الطاقة المسحوبة والمراد إعادة تعويضها.',
+            '<strong>الربط مع نسبة تفريغ البطارية (DoD):</strong> مراعاة نسبة التفريغ الفعلي لبطاريات الليثيوم (80%–100%) والجل والأسيد (50%) عبر دليل إرشادي مدمج؛ حيث يتكيف عدد الألواح آلياً لتعويض الطاقة المسحوبة.',
             '<strong>تحديد القدرة الإجمالية (بالواط):</strong> احتساب القدرة بالواط لتأمين تيار الشحن المناسب لمنظم الشحن (MPPT) وساعات ذروة الشمس المتاحة.',
             '<strong>العمل بدون إنترنت (Offline First):</strong> تصميم خفيف وسريع يعمل بفاعلية كاملة دون الحاجة لاتصال بالشبكة لضمان الاستخدام الميداني الفوري.',
-            '<strong>واجهة ثنائية اللغة (عربي / إنجليزي):</strong> دعم كامل ومباشر للغتين العربية والإنجليزية لتوفير تجربة استخدام مرنة واحترافية للمهندسين والفنيين.'
+            '<strong>واجهة ثنائية اللغة (عربي / إنجليزي):</strong> دعم كامل ومباشر للغتين العربية والإنجليزية لتوفير تجربة استخدام مرنة واحترافية للمهندسين والفنيين.',
+            '<strong>حساب زمن الشحن والسعة الكلية:</strong> عرض إجمالي السعة التخزينية للبنك وزمن الشحن التقريبي بالساعات والدقائق مع مراعاة تباطؤ الشحن/الـ BMS حسب نوع البطارية.',
+            '<strong>كفاءة المنظومة والدليل الإرشادي:</strong> ضبط يدوي مرن لكفاءة الشحن (1%–100%) مع دليل إرشادي مدمج حسب المناخ (85% للمعتدلة، 75% للحارة) ونوع البطارية.',
+            '<strong>تنبيهات السلامة الهندسية للجهد:</strong> تحذيرات تلقائية عند تجاوز السعة الآمنة على أنظمة 12V و24V لتفادي التيارات العالية وسخونة الكابلات.',
+            '<strong>مشاركة النتيجة كصورة والحفظ التلقائي:</strong> توليد بطاقة نتائج تصميمية (PNG) جاهزة للمشاركة أو الحفظ، مع حفظ آخر المدخلات تلقائياً.'
         ],
         sec3Title: '⚠️ تنبيه وإخلاء مسؤولية قانونية',
-        sec3Text: '💡 <strong>تنبيه هام:</strong> هذه النتائج <strong>تقديرية</strong> لمساعدة الفنيين والمستخدمين في التخطيط المبدئي لشحن البطاريات فقط. لتصميم وتغذية الأحمال المنزلية يمكنك استخدام <a href="https://calc.solartoolspro.com" target="_blank" style="color: #38bdf8; text-decoration: underline;">حاسبة الطاقة الشمسية الذكية</a>. مع ضرورة استشارة مهندس أو فني متخصص للتركيب الميداني.',
+        sec3Text: '💡 <strong>تنبيه هام:</strong> هذه النتائج <strong>تقديرية</strong> لمساعدة الفنيين والمستخدمين في التخطيط المبدئي لشحن البطاريات فقط. لتصميم وتغذية الأحمال المنزلية يمكنك استخدام <a href="https://calc.solartoolspro.com?lang=ar" target="_blank" style="color: #38bdf8; text-decoration: underline;">حاسبة الطاقة الشمسية</a>. مع ضرورة استشارة مهندس أو فني متخصص للتركيب الميداني.',
         sec4Title: '👨‍💻 التطوير وحقوق الملكية',
         devLabel: 'تم التصميم والتطوير بواسطة:',
         devName: 'م. مازن العوذلي',
@@ -212,26 +220,30 @@ const i18n = {
     },
     en: {
         langBtn: globeIcon + 'AR',
-        pageTitle: 'About - Solar Panel Calculator',
-        headerTitle: '☀️ About Solar Panel Calculator',
+        pageTitle: 'About - Solar Panels Calculator',
+        headerTitle: '☀️ About Solar Panels Calculator',
         headerSub: 'Specialized Engineering Tool for Total Power & PV Panel Sizing for Battery Charging',
         sec1Title: '📌 Vision & Purpose',
-        sec1Text: 'The <strong>Solar Panel Calculator</strong> is designed to provide engineers, technicians, and end-users with precise, scientific estimations of solar PV generation arrays and total wattage required for efficient battery charging.',
+        sec1Text: 'The <strong>Solar Panels Calculator</strong> is designed to provide engineers, technicians, and end-users with precise, scientific estimations of solar PV generation arrays and total wattage required for efficient battery charging.',
         sec2Title: '⚡ Key Technical Features',
         features: [
             '<strong>Flexible Units (kWh / Wh / Ah):</strong> Seamlessly enter battery capacity in your preferred unit (kWh, Wh, or Ah) dynamically linked to system voltage.',
             '<strong>Accurate Panel Sizing:</strong> Computes the exact number of PV panels required to charge a single battery or an entire battery bank.',
-            '<strong>Depth of Discharge (DoD) Integration:</strong> Factors in actual discharge ratios (e.g., 80%, 90%, or partial depletion); automatically adapting panel count to restore drawn energy.',
+            '<strong>Depth of Discharge (DoD) Integration:</strong> Factors in actual discharge ratios for Lithium (80%–100%) and Gel & Acid (50%) via a built-in guide; automatically adapting panel count to restore drawn energy.',
             '<strong>Total Array Wattage Calculation:</strong> Calculates total PV wattage to ensure suitable MPPT charge current and Peak Sun Hours alignment.',
             '<strong>Offline First Operations:</strong> Lightweight and fast design operating fully offline without network connection for instant field usage.',
-            '<strong>Bilingual Interface (Arabic / English):</strong> Direct support for Arabic and English providing a flexible, professional user experience for engineers and technicians.'
+            '<strong>Bilingual Interface (Arabic / English):</strong> Direct support for Arabic and English providing a flexible, professional user experience for engineers and technicians.',
+            '<strong>Charge Time & Total Capacity:</strong> Displays total battery bank capacity and estimated charge time (HH:MM), accounting for BMS/absorption stage delays.',
+            '<strong>System Efficiency & Built-in Guide:</strong> Flexible manual efficiency input (1%–100%) with an integrated guide for climate conditions (85% mild, 75% hot) and battery type.',
+            '<strong>Voltage Safety Warnings:</strong> Automatic engineering alerts when capacity exceeds safe thresholds on 12V and 24V systems to avoid high currents and cable overheating.',
+            '<strong>Share Result as Image & Auto-Save:</strong> Generates a styled PNG result card ready to share or download, while automatically saving your latest inputs.'
         ],
         sec3Title: '⚠️ Engineering Disclaimer',
-        sec3Text: '💡 <strong>Important Note:</strong> These results are <strong>estimated</strong> to assist technicians and users in initial battery charging planning only. For designing and powering home loads, you can use the <a href="https://calc.solartoolspro.com" target="_blank" style="color: #38bdf8; text-decoration: underline;">Smart Solar Calculator</a>. Always consult a qualified engineer or specialist for field installation.',
+        sec3Text: '💡 <strong>Important Note:</strong> These results are <strong>estimated</strong> to assist technicians and users in initial battery charging planning only. For designing and powering home loads, you can use the <a href="https://calc.solartoolspro.com?lang=en" target="_blank" style="color: #38bdf8; text-decoration: underline;">Smart Solar Calculator</a>. Always consult a qualified engineer or specialist for field installation.',
         sec4Title: '👨‍💻 Developer & Copyright',
         devLabel: 'Designed & Developed by:',
         devName: 'Eng. Mazen Al-Awdhali',
-        footerCopy: 'All Rights Reserved &copy; 2026 for<br><span class="app-title-footer">Solar Panel Calculator</span>',
+        footerCopy: 'All Rights Reserved &copy; 2026 for<br><span class="app-title-footer">Solar Panels Calculator</span>',
         btnBack: '🏠 Back to Panel Calculator'
     }
 };
