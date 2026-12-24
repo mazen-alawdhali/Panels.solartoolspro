@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); if (p === 'ar' || p === 'en') localStorage.setItem('solar_panel_lang', p); if ((p || localStorage.getItem('solar_panel_lang')) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Solar Panels Calculator | Battery Charging Panel Sizing'; } if (p === 'en') { window.addEventListener('DOMContentLoaded', function(){ var c=document.getElementById('canonicalLink'); if(c) c.setAttribute('href','https://panels.solartoolspro.com/?lang=en'); var o=document.getElementById('ogUrl'); if(o) o.setAttribute('content','https://panels.solartoolspro.com/?lang=en'); }); } }</script>
+    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); let _sl = null; try { if (p === 'ar' || p === 'en') localStorage.setItem('solar_panel_lang', p); _sl = localStorage.getItem('solar_panel_lang'); } catch(e) {} if ((p || _sl) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Solar Panels Calculator | Battery Charging Panel Sizing'; } if (p === 'en') { window.addEventListener('DOMContentLoaded', function(){ var c=document.getElementById('canonicalLink'); if(c) c.setAttribute('href','https://panels.solartoolspro.com/?lang=en'); var o=document.getElementById('ogUrl'); if(o) o.setAttribute('content','https://panels.solartoolspro.com/?lang=en'); }); } }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة الألواح الشمسية | حساب عدد الألواح لشحن البطاريات</title>
     
@@ -232,7 +232,6 @@
         .custom-option:hover { background-color: #0f172a; color: #38bdf8; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        .hidden { display: none !important; }
 
         /* صندوق التنبيه الهندسي لسلامة المنظومة */
         .system-warning-box {
@@ -337,7 +336,6 @@
         .solar-footer { background-color: #0f172a; text-align: center; padding: 20px 16px; margin-top: 24px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; border-top: 1px solid #334155; }
         .copyright-text { font-size: 13.5px; margin: 0 0 4px 0; color: #e2e8f0; }
         .author-name { color: #38bdf8; font-weight: 700; }
-        .tagline { font-size: 11px; color: #94a3b8; margin: 0 0 8px 0; }
         
         .visitor-counter { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(56, 189, 248, 0.25); padding: 8px 16px; border-radius: 14px; font-size: 13px; color: #94a3b8; font-weight: 600; margin-top: 12px; margin-bottom: 16px; backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
         .visit-num { color: #10b981; font-weight: 700; margin-left: 4px; }
@@ -494,11 +492,11 @@
             letter-spacing: -0.2px;
         }
     </style>
-<script>(function(){if(new URLSearchParams(window.location.search).has('apk_ver')||document.referrer.indexOf('android-app://')===0||sessionStorage.getItem('isAppContainer')==='1'){sessionStorage.setItem('isAppContainer','1');document.documentElement.classList.add('apk-mode');}})();</script><style>html.apk-mode #playStoreCard,html.apk-mode .playstore-card{display:none!important}html.apk-mode .solar-footer{margin-top:20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px;padding:18px 10px 28px;display:flex;align-items:center;justify-content:center;gap:14px;background-color:#0f172a;border-top:1px solid #334155}html.apk-mode .solar-footer .copyright-text,html.apk-mode .solar-footer .privacy-icon-btn span,html.apk-mode .solar-footer .visitor-counter span:not(#visitCount){display:none!important}html.apk-mode .solar-footer .social-links,html.apk-mode .solar-footer>div:last-child{display:contents}html.apk-mode .solar-footer .social-btn,html.apk-mode .solar-footer .privacy-icon-btn,html.apk-mode .solar-footer .visitor-counter{position:relative;width:48px;height:48px;padding:0;border-radius:14px;background:#1e293b;border:1px solid rgba(56,189,248,0.45);color:#e2e8f0!important;display:inline-flex;align-items:center;justify-content:center;margin:0 0 20px 0!important;box-shadow:0 4px 10px rgba(0,0,0,0.35);transition:all 0.2s ease;flex-shrink:0}html.apk-mode .solar-footer .about-btn{order:1}html.apk-mode .solar-footer .privacy-icon-btn{order:2}html.apk-mode .solar-footer .whatsapp{order:3}html.apk-mode .solar-footer .facebook{order:4}html.apk-mode .solar-footer .visitor-counter{order:5}html.apk-mode .solar-footer .visit-num{margin:0!important;color:#e2e8f0!important;font-size:11px;font-weight:700;line-height:1.1;text-align:center;font-family:'Chakra Petch',Arial,sans-serif}html.apk-mode .solar-footer .social-btn:hover,html.apk-mode .solar-footer .privacy-icon-btn:hover{border-color:#38bdf8;color:#38bdf8!important;transform:translateY(-2px)}html.apk-mode .solar-footer .social-btn svg,html.apk-mode .solar-footer .privacy-icon-btn svg{width:20px;height:20px}html.apk-mode .solar-footer .social-btn::after,html.apk-mode .solar-footer .privacy-icon-btn::after,html.apk-mode .solar-footer .visitor-counter::after{position:absolute;top:54px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;color:#94a3b8;white-space:nowrap;line-height:1.2}html[lang="ar"].apk-mode .solar-footer .about-btn::after{content:"عن التطبيق"}html[lang="ar"].apk-mode .solar-footer .whatsapp::after{content:"واتساب"}html[lang="ar"].apk-mode .solar-footer .facebook::after{content:"فيسبوك"}html[lang="ar"].apk-mode .solar-footer .privacy-icon-btn::after{content:"الخصوصية"}html[lang="ar"].apk-mode .solar-footer .visitor-counter::after{content:"عدد الزيارات"}html[lang="en"].apk-mode .solar-footer .about-btn::after{content:"About"}html[lang="en"].apk-mode .solar-footer .whatsapp::after{content:"WhatsApp"}html[lang="en"].apk-mode .solar-footer .facebook::after{content:"Facebook"}html[lang="en"].apk-mode .solar-footer .privacy-icon-btn::after{content:"Privacy"}html[lang="en"].apk-mode .solar-footer .visitor-counter::after{content:"Total Visits"}</style></head>
+<script>(function(){var s=null;try{s=sessionStorage.getItem('isAppContainer');}catch(e){}if(new URLSearchParams(window.location.search).has('apk_ver')||document.referrer.indexOf('android-app://')===0||s==='1'){try{sessionStorage.setItem('isAppContainer','1');}catch(e){}document.documentElement.classList.add('apk-mode');}})();</script><style>html.apk-mode #playStoreCard,html.apk-mode .playstore-card{display:none!important}html.apk-mode .solar-footer{margin-top:20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px;padding:18px 10px 28px;display:flex;align-items:center;justify-content:center;gap:14px;background-color:#0f172a;border-top:1px solid #334155}html.apk-mode .solar-footer .copyright-text,html.apk-mode .solar-footer .privacy-icon-btn span,html.apk-mode .solar-footer .visitor-counter span:not(#visitCount){display:none!important}html.apk-mode .solar-footer .social-links,html.apk-mode .solar-footer>div:last-child{display:contents}html.apk-mode .solar-footer .social-btn,html.apk-mode .solar-footer .privacy-icon-btn,html.apk-mode .solar-footer .visitor-counter{position:relative;width:48px;height:48px;padding:0;border-radius:14px;background:#1e293b;border:1px solid rgba(56,189,248,0.45);color:#e2e8f0!important;display:inline-flex;align-items:center;justify-content:center;margin:0 0 20px 0!important;box-shadow:0 4px 10px rgba(0,0,0,0.35);transition:all 0.2s ease;flex-shrink:0}html.apk-mode .solar-footer .about-btn{order:1}html.apk-mode .solar-footer .privacy-icon-btn{order:2}html.apk-mode .solar-footer .whatsapp{order:3}html.apk-mode .solar-footer .facebook{order:4}html.apk-mode .solar-footer .visitor-counter{order:5}html.apk-mode .solar-footer .visit-num{margin:0!important;color:#e2e8f0!important;font-size:11px;font-weight:700;line-height:1.1;text-align:center;font-family:'Chakra Petch',Arial,sans-serif}html.apk-mode .solar-footer .social-btn:hover,html.apk-mode .solar-footer .privacy-icon-btn:hover{border-color:#38bdf8;color:#38bdf8!important;transform:translateY(-2px)}html.apk-mode .solar-footer .social-btn svg,html.apk-mode .solar-footer .privacy-icon-btn svg{width:20px;height:20px}html.apk-mode .solar-footer .social-btn::after,html.apk-mode .solar-footer .privacy-icon-btn::after,html.apk-mode .solar-footer .visitor-counter::after{position:absolute;top:54px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;color:#94a3b8;white-space:nowrap;line-height:1.2}html[lang="ar"].apk-mode .solar-footer .about-btn::after{content:"عن التطبيق"}html[lang="ar"].apk-mode .solar-footer .whatsapp::after{content:"واتساب"}html[lang="ar"].apk-mode .solar-footer .facebook::after{content:"فيسبوك"}html[lang="ar"].apk-mode .solar-footer .privacy-icon-btn::after{content:"الخصوصية"}html[lang="ar"].apk-mode .solar-footer .visitor-counter::after{content:"عدد الزيارات"}html[lang="en"].apk-mode .solar-footer .about-btn::after{content:"About"}html[lang="en"].apk-mode .solar-footer .whatsapp::after{content:"WhatsApp"}html[lang="en"].apk-mode .solar-footer .facebook::after{content:"Facebook"}html[lang="en"].apk-mode .solar-footer .privacy-icon-btn::after{content:"Privacy"}html[lang="en"].apk-mode .solar-footer .visitor-counter::after{content:"Total Visits"}</style></head>
 <body>
 
     <div class="container">
-        <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn">🌐 EN</button>
+        <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn" aria-label="تبديل اللغة / Switch language">🌐 EN</button>
         
         <div class="header">
             <div class="title-box">
@@ -574,34 +572,34 @@
                 <div class="input-group" id="efficiencyGroup">
                     <label>
                         <span data-i18n="effLabelText">كفاءة منظومة الشحن:</span>
-                        <button type="button" class="hint-bulb-btn" onclick="toggleTooltip('effTooltip', event)" title="دليل كفاءة المنظومة">💡</button>
+                        <button type="button" class="hint-bulb-btn" onclick="toggleTooltip('effTooltip', event)" title="دليل كفاءة المنظومة" aria-label="دليل كفاءة المنظومة">💡</button>
                     </label>
                     <div class="hint-tooltip" id="effTooltip">
                         <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px; text-align: center;" data-i18n="effGuideTitle">دليل كفاءة المنظومة</div>
-                        <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideMild">● المناطق المعتدلة (الافتراضي): 85%</div>
-                        <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideHot">● المناطق الحارة والمغبرة: 75%</div>
+                        <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideMild">● المناطق المعتدلة (الافتراضي): <bdi dir="ltr">85%</bdi></div>
+                        <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideHot">● المناطق الحارة والمغبرة: <bdi dir="ltr">75%</bdi></div>
                         <div style="margin-bottom: 6px; color: #e2e8f0;" data-i18n="effGuideCustom">● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.</div>
                         <div style="margin-bottom: 8px; color: #e2e8f0; line-height: 1.65;" data-i18n="effGuideBattery"><b style="color: #ffffff;">● حسب نوع البطارية:</b><br>الليثيوم:<br><bdi dir="ltr">85%</bdi><br>الجل والأسيد:<br><bdi dir="ltr">75%</bdi> - <bdi dir="ltr">80%</bdi></div>
                         <div style="font-size: 10.5px; color: #94a3b8; line-height: 1.5;" data-i18n="effGuideNote">💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.</div>
                     </div>
-                    <input type="text" inputmode="numeric" id="efficiencyValue" placeholder="85%" value="85%" lang="en" onfocus="formatEffInput(this, true)" onblur="formatEffInput(this, false)">
+                    <input type="text" inputmode="decimal" id="efficiencyValue" placeholder="85%" value="85%" lang="en" onfocus="formatEffInput(this, true)" onblur="formatEffInput(this, false)">
                 </div>
 
                 <div class="input-group">
                     <label>
                         <span data-i18n="dodLabelText">نسبة تفريغ البطارية (DoD):</span>
-                        <button type="button" class="hint-bulb-btn" onclick="toggleTooltip('dodTooltip', event)" title="دليل تفريغ البطارية">💡</button>
+                        <button type="button" class="hint-bulb-btn" onclick="toggleTooltip('dodTooltip', event)" title="دليل تفريغ البطارية" aria-label="دليل تفريغ البطارية">💡</button>
                     </label>
                     <!-- نافذة التلميح المنبثق لدليل نسبة التفريغ (DoD) -->
                     <div class="hint-tooltip" id="dodTooltip">
                         <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px; text-align: center;" data-i18n="dodGuideTitle">دليل نسبة التفريغ (DoD)</div>
                         <div style="margin-bottom: 4px; font-weight: 700; color: #ffffff;" data-i18n="dodGuideLithiumTitle">نسبة التفريغ الموصى بها لبطارية الليثيوم :</div>
-                        <div style="margin-bottom: 8px; color: #e2e8f0;" data-i18n="dodGuideLithiumVals">● 80% | 90% | 95% | 100%</div>
+                        <div style="margin-bottom: 8px; color: #e2e8f0;" data-i18n="dodGuideLithiumVals">● <bdi dir="ltr">80%</bdi> | <bdi dir="ltr">90%</bdi> | <bdi dir="ltr">95%</bdi> | <bdi dir="ltr">100%</bdi></div>
                         <div style="margin-bottom: 4px; font-weight: 700; color: #ffffff;" data-i18n="dodGuideGelTitle">نسبة التفريغ لبطارية الجل والاسيد ديب سايكل:</div>
-                        <div style="margin-bottom: 8px; color: #e2e8f0;" data-i18n="dodGuideGelVals">● 50%</div>
+                        <div style="margin-bottom: 8px; color: #e2e8f0;" data-i18n="dodGuideGelVals">● <bdi dir="ltr">50%</bdi></div>
                         <div style="font-size: 10.5px; color: #94a3b8; line-height: 1.5;" data-i18n="dodGuideNote">💡ملاحظة: كلما زادت نسبة التفريغ (DoD) زادت الطاقة المطلوبة من الألواح لتعويضها، والعكس صحيح.</div>
                     </div>
-                    <input type="text" inputmode="numeric" id="dodValue" placeholder="100%" value="100%" lang="en" onfocus="formatDodInput(this, true)" onblur="formatDodInput(this, false)">
+                    <input type="text" inputmode="decimal" id="dodValue" placeholder="100%" value="100%" lang="en" onfocus="formatDodInput(this, true)" onblur="formatDodInput(this, false)">
                 </div>
             </div>
 
@@ -625,7 +623,7 @@
                 <svg class="btn-svg-icon" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg><span data-i18n="resetBtn">تصفير البيانات</span>
             </button>
 
-            <button type="button" id="shareResultBtn" class="btn-share-img" onclick="shareResultAsImage()" style="display:none;"><svg class="btn-svg-icon" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg><span data-i18n="shareImgBtn">مشاركة كصورة</span></button></div> <div id="playStoreCard" class="playstore-card" style="margin-top: 20px; background: rgba(15, 23, 42, 0.6); border: 1px solid #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 16px; text-align: center;"><div style="font-size: 13.5px; font-weight: 700; color: #38bdf8; margin-bottom: 12px;" data-i18n="playStoreTitle"><span style="display: inline-flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v6"/><path d="M9 10l3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> حمّل الحاسبة الآن من متجر جوجل بلاي</span></div><a href="https://play.google.com/store/apps/details?id=com.mazen.Solar.Panel.Calc" target="_blank" rel="noopener noreferrer" class="gplay-badge-btn" style="display: inline-flex; padding: 0 18px;"><svg class="gplay-icon" viewBox="0 0 512 512"><path fill="#EA4335" d="M32.8 33.7c-5.7 5.9-9 15.1-9 27.2v390.2c0 12.1 3.3 21.3 9 27.2l3.4 3.2L246 259v-6.2L36.2 30.5l-3.4 3.2z"/><path fill="#FBBC04" d="M312.3 325.2l-66.3-66.2v-6.2l66.3-66.2 3.8 2.2 78.5 44.6c22.4 12.7 22.4 33.6 0 46.3l-78.5 44.6-3.8 2.3z"/><path fill="#34A853" d="M316.1 323L246 252.8 32.8 466c7.5 7.9 19.6 8.8 33.5 1l249.8-144z"/><path fill="#4285F4" d="M316.1 189L66.3 45c-13.9-7.8-26-6.9-33.5 1L246 259.2l70.1-70.2z"/></svg><div class="gplay-text-group"><span class="gplay-subtext" data-i18n="gplaySub">احصل عليه من</span><span class="gplay-maintext" data-i18n="gplayMain">Google Play</span></div></a></div><script>(function(){var isApk=new URLSearchParams(window.location.search).has('apk_ver')||document.referrer.indexOf('android-app://')===0||sessionStorage.getItem('isAppContainer')==='1';if(isApk){sessionStorage.setItem('isAppContainer','1');var el=document.getElementById('playStoreCard');if(el)el.style.display='none';}})();</script> <!-- قسم تطبيقات خدمية -->
+            <button type="button" id="shareResultBtn" class="btn-share-img" onclick="shareResultAsImage()" style="display:none;"><svg class="btn-svg-icon" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg><span data-i18n="shareImgBtn">مشاركة كصورة</span></button></div> <div id="playStoreCard" class="playstore-card" style="margin-top: 20px; background: rgba(15, 23, 42, 0.6); border: 1px solid #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 16px; text-align: center;"><div style="font-size: 13.5px; font-weight: 700; color: #38bdf8; margin-bottom: 12px;" data-i18n="playStoreTitle"><span style="display: inline-flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v6"/><path d="M9 10l3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> حمّل الحاسبة الآن من متجر جوجل بلاي</span></div><a href="https://play.google.com/store/apps/details?id=com.mazen.Solar.Panel.Calc" target="_blank" rel="noopener noreferrer" class="gplay-badge-btn" style="display: inline-flex; padding: 0 18px;"><svg class="gplay-icon" viewBox="0 0 512 512"><path fill="#EA4335" d="M32.8 33.7c-5.7 5.9-9 15.1-9 27.2v390.2c0 12.1 3.3 21.3 9 27.2l3.4 3.2L246 259v-6.2L36.2 30.5l-3.4 3.2z"/><path fill="#FBBC04" d="M312.3 325.2l-66.3-66.2v-6.2l66.3-66.2 3.8 2.2 78.5 44.6c22.4 12.7 22.4 33.6 0 46.3l-78.5 44.6-3.8 2.3z"/><path fill="#34A853" d="M316.1 323L246 252.8 32.8 466c7.5 7.9 19.6 8.8 33.5 1l249.8-144z"/><path fill="#4285F4" d="M316.1 189L66.3 45c-13.9-7.8-26-6.9-33.5 1L246 259.2l70.1-70.2z"/></svg><div class="gplay-text-group"><span class="gplay-subtext" data-i18n="gplaySub">احصل عليه من</span><span class="gplay-maintext" data-i18n="gplayMain">Google Play</span></div></a></div><script>(function(){var s=null;try{s=sessionStorage.getItem('isAppContainer');}catch(e){}var isApk=new URLSearchParams(window.location.search).has('apk_ver')||document.referrer.indexOf('android-app://')===0||s==='1';if(isApk){try{sessionStorage.setItem('isAppContainer','1');}catch(e){}var el=document.getElementById('playStoreCard');if(el)el.style.display='none';}})();</script> <!-- قسم تطبيقات خدمية -->
             <div class="tools-box">
                 <div class="tools-title"><svg class="btn-svg-icon" style="fill:#ffffff;" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg><span data-i18n="serviceAppsTitle">تطبيقات خدمية</span></div>
                 <div class="tools-grid">
@@ -643,8 +641,8 @@
             </div>
             <div class="social-links">
                 <a href="about.html" onclick="this.href='about.html?lang='+(localStorage.getItem('solar_panel_lang')||'ar')" target="_blank" rel="noopener noreferrer" class="social-btn about-btn" title="نبذة عن الحاسبة"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg></a>
-                <a href="https://wa.me/message/BSOAV5RVXBNQP1" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.966C16.528 1.975 14.067 1.053 12 1.053c-5.438 0-9.864 4.373-9.868 9.803-.001 1.714.453 3.39 1.317 4.873L2.43 21.48l5.857-1.534zM16.71 14.65c-.259-.13-1.534-.759-1.773-.846-.239-.087-.413-.13-.587.13-.174.26-.674.846-.826 1.018-.152.173-.304.195-.563.065-.259-.13-1.096-.404-2.088-1.292-.771-.69-1.292-1.542-1.444-1.802-.152-.26-.016-.4.114-.53.117-.117.259-.304.39-.455.13-.152.174-.26.26-.433.087-.173.043-.325-.022-.455-.065-.13-.587-1.413-.804-1.944-.213-.518-.447-.448-.607-.456-.157-.008-.337-.01-.517-.01-.18 0-.474.067-.72.337-.247.271-.943.924-.943 2.255s.967 2.61 1.101 2.784c.134.173 1.902 2.904 4.609 4.07.644.277 1.148.443 1.541.568.647.206 1.236.177 1.701.108.519-.077 1.534-.627 1.751-1.234.217-.607.217-1.127.152-1.234-.064-.108-.239-.173-.499-.303z"/></svg></a>
-                <a href="https://www.facebook.com/share/1YF9n8KTFK/" target="_blank" rel="noopener noreferrer" class="social-btn facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="https://wa.me/message/BSOAV5RVXBNQP1" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.966C16.528 1.975 14.067 1.053 12 1.053c-5.438 0-9.864 4.373-9.868 9.803-.001 1.714.453 3.39 1.317 4.873L2.43 21.48l5.857-1.534zM16.71 14.65c-.259-.13-1.534-.759-1.773-.846-.239-.087-.413-.13-.587.13-.174.26-.674.846-.826 1.018-.152.173-.304.195-.563.065-.259-.13-1.096-.404-2.088-1.292-.771-.69-1.292-1.542-1.444-1.802-.152-.26-.016-.4.114-.53.117-.117.259-.304.39-.455.13-.152.174-.26.26-.433.087-.173.043-.325-.022-.455-.065-.13-.587-1.413-.804-1.944-.213-.518-.447-.448-.607-.456-.157-.008-.337-.01-.517-.01-.18 0-.474.067-.72.337-.247.271-.943.924-.943 2.255s.967 2.61 1.101 2.784c.134.173 1.902 2.904 4.609 4.07.644.277 1.148.443 1.541.568.647.206 1.236.177 1.701.108.519-.077 1.534-.627 1.751-1.234.217-.607.217-1.127.152-1.234-.064-.108-.239-.173-.499-.303z"/></svg></a>
+                <a href="https://www.facebook.com/share/1YF9n8KTFK/" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
             </div>
             <div>
                 <a href="privacy.html" onclick="this.href='privacy.html?lang='+(localStorage.getItem('solar_panel_lang')||'ar')" target="_blank" rel="noopener noreferrer" class="privacy-icon-btn" id="privacyLink">
@@ -733,27 +731,28 @@
                 unitLabel: "وحدة القياس:", kwh: "كيلوواط (kWh)", wh: "واط (Wh)", ah: "أمبير (Ah)", 
                 sysVoltage: "جهد المنظومة (V):", v12: "12 فولت", v24: "24 فولت", v48: "48 فولت", 
                 panelPower: "قدرة اللوح الواحد (W):", sunHours: "ساعات ذروة الشمس:", 
-                effLabelText: "كفاءة منظومة الشحن:", effGuideTitle: "دليل كفاءة المنظومة", effGuideMild: "● المناطق المعتدلة (الافتراضي): 85%", effGuideHot: "● المناطق الحارة والمغبرة: 75%", effGuideCustom: "● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.", effGuideBattery: '<b style="color: #ffffff;">● حسب نوع البطارية:</b><br>الليثيوم:<br><bdi dir="ltr">85%</bdi><br>الجل والأسيد:<br><bdi dir="ltr">75%</bdi> - <bdi dir="ltr">80%</bdi>', effGuideNote: "💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.",
+                effLabelText: "كفاءة منظومة الشحن:", effGuideTitle: "دليل كفاءة المنظومة", effGuideMild: "● المناطق المعتدلة (الافتراضي): <bdi dir=\"ltr\">85%</bdi>", effGuideHot: "● المناطق الحارة والمغبرة: <bdi dir=\"ltr\">75%</bdi>", effGuideCustom: "● مخصص (متقدم): إدخال يدوي لتقدير الفواقد.", effGuideBattery: '<b style="color: #ffffff;">● حسب نوع البطارية:</b><br>الليثيوم:<br><bdi dir="ltr">85%</bdi><br>الجل والأسيد:<br><bdi dir="ltr">75%</bdi> - <bdi dir="ltr">80%</bdi>', effGuideNote: "💡 ملاحظة: تشمل الكفاءة فواقد الحرارة، الأسلاك، ومنظم الشحن.",
                 dodLabelText: "نسبة تفريغ البطارية (DoD):",
                 dodGuideTitle: "دليل نسبة التفريغ (DoD)",
                 dodGuideLithiumTitle: "نسبة التفريغ الموصى بها لبطارية الليثيوم :",
-                dodGuideLithiumVals: "● 80% | 90% | 95% | 100%",
+                dodGuideLithiumVals: "● <bdi dir=\"ltr\">80%</bdi> | <bdi dir=\"ltr\">90%</bdi> | <bdi dir=\"ltr\">95%</bdi> | <bdi dir=\"ltr\">100%</bdi>",
                 dodGuideGelTitle: "نسبة التفريغ لبطارية الجل والاسيد ديب سايكل:",
-                dodGuideGelVals: "● 50%",
+                dodGuideGelVals: "● <bdi dir=\"ltr\">50%</bdi>",
                 dodGuideNote: "💡ملاحظة: كلما زادت نسبة التفريغ (DoD) زادت الطاقة المطلوبة من الألواح لتعويضها، والعكس صحيح.",
                 warn12V: "⚠️ <b>ملاحظة هندسية:</b> السعة الحالية تزيد عن {LIMIT} على نظام 12V. لتفادي تيار الشحن العالي وسخونة الكابلات وفقد التوازن، يُوصى بشدة بترقية المنظومة إلى 24V أو 48V.",
                 warn24V: "⚠️ <b>ملاحظة هندسية:</b> السعة الحالية تزيد عن {LIMIT} على نظام 24V. للحصول على كفاءة أعلى وأمان تام للتيارات العالية، يُفضل ترقية المنظومة إلى 48V.",
+                warnAhSeries: "⚠️ <b>تنبيه هام:</b> عند اختيار وحدة الأمبير <b>(Ah)</b> يجب أن تكون كل بطارية بجهد <b>{VOLT}V</b>.<br>إذا كانت بطارياتك <b>12V</b> موصولة على التوالي، أدخل عدد البطاريات <b>1</b> (أو استخدم وحدة <b>Wh/kWh</b>).",
                 resultLabel: "عدد الألواح المطلوبة للشحن", 
                 panelsWord: "ألواح",
                 panelOne: "لوح واحد", panelTwo: "لوحان", panelPlural: "ألواح", panelSingle: "لوحاً",
-                totalPowerPre: "إجمالي القدرة المطلوبة:", wattWord: "واط", chargeCurrentMsg: "تيار الشحن المتوقع:", chargeTimeMsg: "⏳ زمن الشحن الفعلي:", ampWord: "أمبير", hoursWord: "ساعات شمسية",
+                totalPowerPre: "إجمالي القدرة المطلوبة:", wattWord: "واط",
                 panelNoteMsg: '💡 <b>تنبيه هام:</b> هذه النتائج <b>تقديرية</b> لمساعدة الفنيين والمستخدمين في التخطيط المبدئي لشحن البطاريات فقط. لتصميم وتغذية الأحمال المنزلية يمكنك استخدام <a href="https://calc.solartoolspro.com" onclick="this.href=\'https://calc.solartoolspro.com?lang=\'+(localStorage.getItem(\'solar_panel_lang\')||\'ar\')" target="_blank" rel="noopener noreferrer" class="panel-note-link">حاسبة الطاقة الشمسية</a>.<br><b>مع ضرورة استشارة مهندس أو فني متخصص للتركيب الميداني.</b>',
                 resetBtn: "تصفير البيانات", shareImgBtn: "مشاركة كصورة", imgPreviewTitle: "بطاقة النتيجة الجاهزة", imgDownloadBtn: "حفظ الصورة", imgCloseBtn: "إغلاق", imgCapLabel: "سعة البطاريات", imgPanelLabel: "قدرة اللوح", imgSunLabel: "ساعات الذروة", imgVoltLabel: "جهد المنظومة", imgEffLabel: "كفاءة الشحن", imgDodLabel: "نسبة التفريغ",
                 playStoreTitle: `<span style="display: inline-flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v6"/><path d="M9 10l3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> حمّل الحاسبة الآن من متجر جوجل بلاي</span>`, serviceAppsTitle: "تطبيقات خدمية",
                 smartCalcBtn: "حاسبة الطاقة",
                 batteryCalcBtn: "حاسبة البطارية", hoursUnit: "ساعة",
                 devBy: "جميع الحقوق محفوظة لـ",
-                authorName: "حاسبة الألواح الشمسية", tagline: "تطبيق حاسبة الألواح الشمسية", visitsText: "عدد زيارات الحاسبة:", offlineText: "غير متصل", unavailableText: "غير متاح",
+                authorName: "حاسبة الألواح الشمسية", visitsText: "عدد زيارات الحاسبة:", offlineText: "غير متصل", unavailableText: "غير متاح",
                 modalTitle: "تأكيد تصفير البيانات", modalDesc: "هل أنت متأكد من تصفير جميع القيم والمدخلات وإعادتها للحالة الافتراضية؟",
                 cancelBtn: "إلغاء", confirmBtn: "تأكيد التصفير",
                 privacyPolicy: "سياسة الخصوصية",
@@ -780,17 +779,18 @@
                 dodGuideNote: "💡 Note: A higher DoD requires more solar panels to recharge, and vice versa.",
                 warn12V: "⚠️ <b>Engineering Note:</b> Capacity exceeds {LIMIT} on a 12V system. To avoid high currents, cable overheating, and imbalance, upgrading to 24V or 48V is strongly recommended.",
                 warn24V: "⚠️ <b>Engineering Note:</b> Capacity exceeds {LIMIT} on a 24V system. For higher efficiency and safety regarding high currents, upgrading to 48V is recommended.",
+                warnAhSeries: "⚠️ <b>Important:</b> When using the Ampere unit <b>(Ah)</b>, each battery must be <b>{VOLT}V</b>.<br>If your batteries are <b>12V</b> connected in series, enter battery count <b>1</b> (or use <b>Wh/kWh</b>).",
                 resultLabel: "Required Panels for Charging", 
                 panelsWord: "Panels",
                 panelOne: "Panel", panelTwo: "Panels", panelPlural: "Panels", panelSingle: "Panels",
-                totalPowerPre: "Total Required Power:", wattWord: "Watts", chargeCurrentMsg: "Expected Current:", chargeTimeMsg: "⏳ Actual Charge Time:", ampWord: "Amps", hoursWord: "Sun Hours",
+                totalPowerPre: "Total Required Power:", wattWord: "Watts",
                 panelNoteMsg: '💡 <b>Important Note:</b> These results are <b>estimated</b> to assist technicians and users in initial battery charging planning only. For designing home loads, use the <a href="https://calc.solartoolspro.com" onclick="this.href=\'https://calc.solartoolspro.com?lang=\'+(localStorage.getItem(\'solar_panel_lang\')||\'ar\')" target="_blank" rel="noopener noreferrer" class="panel-note-link">Smart Solar Calculator</a>.<br><b>Always consult a qualified engineer or specialist for field installation.</b>',
                 resetBtn: "Reset Data", shareImgBtn: "Share Image", imgPreviewTitle: "Result Card Ready", imgDownloadBtn: "Save Image", imgCloseBtn: "Close", imgCapLabel: "Battery Bank", imgPanelLabel: "Panel Power", imgSunLabel: "Peak Sun Hours", imgVoltLabel: "System Voltage", imgEffLabel: "Efficiency", imgDodLabel: "DoD Rate",
                 playStoreTitle: `<span style="display: inline-flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v6"/><path d="M9 10l3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Download the App Now from Google Play</span>`, serviceAppsTitle: "Service Apps",
                 smartCalcBtn: "Solar Calc",
                 batteryCalcBtn: "Battery Calc", hoursUnit: "Hours",
                 devBy: "All rights reserved for",
-                authorName: "Solar Panels Calculator", tagline: "Solar Panels Calculator App", visitsText: "Calculator Visits:", offlineText: "Offline", unavailableText: "Unavailable",
+                authorName: "Solar Panels Calculator", visitsText: "Calculator Visits:", offlineText: "Offline", unavailableText: "Unavailable",
                 modalTitle: "Confirm Reset", modalDesc: "Are you sure you want to reset all input values to default?",
                 cancelBtn: "Cancel", confirmBtn: "Confirm Reset",
                 privacyPolicy: "Privacy Policy",
@@ -815,15 +815,15 @@
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
             if (langParam === 'en' || langParam === 'ar') {
-                localStorage.setItem('solar_panel_lang', langParam);
+                try { localStorage.setItem('solar_panel_lang', langParam); } catch(e) {}
             }
         })();
 
-        let currentLang = localStorage.getItem('solar_panel_lang') || 'ar';
+        let currentLang = 'ar'; try { currentLang = localStorage.getItem('solar_panel_lang') || 'ar'; } catch(e) {}
 
         function toggleLanguage() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('solar_panel_lang', currentLang);
+            try { localStorage.setItem('solar_panel_lang', currentLang); } catch(e) {}
             applyLanguage();
         }
 
@@ -845,7 +845,7 @@
             document.getElementById('voltDisplay').innerText = t["v" + voltVal];
             
             document.getElementById('authorName').innerText = t['authorName'];
-            
+            const vcEl = document.getElementById('visitCount'); if (vcEl) { if (__visitStatus === 'offline') vcEl.innerText = t.offlineText; else if (__visitStatus === 'unavailable') vcEl.innerText = t.unavailableText; }
             calculate();
         }
 
@@ -873,7 +873,7 @@
                 input.value = val;
             } else {
                 let val = parseFloat(raw.replace(/[^\d.]/g, ''));
-                if (isNaN(val) || val <= 0 || val > 100) {
+                if (isNaN(val) || val < 10 || val > 100) {
                     val = 85;
                 }
                 input.value = `${val}%`;
@@ -881,6 +881,7 @@
             }
         }
 
+        let __visitStatus = 'loading';
         async function updateVisitorCount() {
             const counterElement = document.getElementById('visitCount');
             if (!counterElement) return;
@@ -888,28 +889,35 @@
             const t = dict[currentLang];
 
             if (!navigator.onLine) {
+                __visitStatus = 'offline';
                 counterElement.innerText = t.offlineText;
                 counterElement.style.color = '#f59e0b';
                 return;
             }
 
             const apiUrl = 'https://solar-calculator-pro.vercel.app/api/counter?app=panel_calculator';
+            const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 6000) : null;
 
             try {
-                const response = await fetch(apiUrl, { method: 'POST' });
+                const response = await fetch(apiUrl, controller ? { method: 'POST', signal: controller.signal } : { method: 'POST' });
                 if (!response.ok) throw new Error("API Error");
                 const data = await response.json();
                 
                 let val = data.visits !== undefined ? data.visits : data.count;
                 if (val !== undefined) {
+                    __visitStatus = 'ok';
                     counterElement.innerText = Number(val).toLocaleString('en-US');
                     counterElement.style.color = '#10b981';
                 } else {
                     throw new Error("Invalid Data");
                 }
             } catch (error) {
+                __visitStatus = 'unavailable';
                 counterElement.innerText = t.unavailableText;
                 counterElement.style.color = '#ef4444';
+            } finally {
+                if (timeoutId) clearTimeout(timeoutId);
             }
         }
 
@@ -1028,7 +1036,7 @@
             this.value = val;
             calculate();
         });
-        document.getElementById('efficiencyValue').addEventListener('input', function() { let raw = this.value.replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]); let val = raw.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1'); let num = parseFloat(val); if (!isNaN(num) && num > 100) val = "100"; this.value = val; calculate(); });
+        document.getElementById('efficiencyValue').addEventListener('input', function() { let raw = this.value.replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]); let val = raw.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1').substring(0, 5); if (val.startsWith('.')) val = ''; let num = parseFloat(val); if (!isNaN(num) && num > 100) val = "100"; this.value = val; calculate(); });
 
         function saveToStorage() {
             const data = {
@@ -1041,11 +1049,11 @@
                 effText: document.getElementById('efficiencyValue').value,
                 dod: document.getElementById('dodValue').value
             };
-            localStorage.setItem('solar_pro_save', JSON.stringify(data));
+            try { localStorage.setItem('solar_pro_save', JSON.stringify(data)); } catch(e) {}
         }
 
         function loadFromStorage() {
-            const saved = localStorage.getItem('solar_pro_save');
+            let saved = null; try { saved = localStorage.getItem('solar_pro_save'); } catch(e) {}
             if(saved) {
                 try {
                     const data = JSON.parse(saved);
@@ -1081,7 +1089,7 @@
             
             let effRawStr = document.getElementById('efficiencyValue').value.replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]);
             let effRaw = parseFloat(effRawStr.replace(/[^\d.]/g, '')) || 85;
-            if (isNaN(effRaw) || effRaw <= 0 || effRaw > 100) effRaw = 85;
+            if (isNaN(effRaw) || effRaw < 10 || effRaw > 100) effRaw = 85;
             let systemEfficiency = effRaw / 100;
 
             let dodRawStr = document.getElementById('dodValue').value.replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]);
@@ -1097,14 +1105,19 @@
             let grossAh = (unit === 'ah') ? (singleCapacity * battCount) : (grossEnergyWh / voltage);
 
             if (singleCapacity > 0 && battCount > 0) {
-                let limitText = "";
+                let warnings = [];
                 if (voltage === 12 && grossAh > 200) {
-                    limitText = (unit === 'kwh') ? "2.4kWh" : (unit === 'wh') ? "2400Wh" : "200Ah";
-                    warningEl.innerHTML = t.warn12V.replace("{LIMIT}", limitText);
-                    warningEl.style.display = 'block';
+                    let limitText = (unit === 'kwh') ? "2.4kWh" : (unit === 'wh') ? "2400Wh" : "200Ah";
+                    warnings.push(t.warn12V.replace("{LIMIT}", limitText));
                 } else if (voltage === 24 && grossAh > 400) {
-                    limitText = (unit === 'kwh') ? "9.6kWh" : (unit === 'wh') ? "9600Wh" : "400Ah";
-                    warningEl.innerHTML = t.warn24V.replace("{LIMIT}", limitText);
+                    let limitText = (unit === 'kwh') ? "9.6kWh" : (unit === 'wh') ? "9600Wh" : "400Ah";
+                    warnings.push(t.warn24V.replace("{LIMIT}", limitText));
+                }
+                if (unit === 'ah' && battCount > 1 && voltage > 12) {
+                    warnings.push(t.warnAhSeries.replace(/\{VOLT\}/g, voltage));
+                }
+                if (warnings.length > 0) {
+                    warningEl.innerHTML = warnings.join('<br>');
                     warningEl.style.display = 'block';
                 } else {
                     warningEl.style.display = 'none';
@@ -1176,7 +1189,7 @@
             document.getElementById('updateModal').classList.remove('active');
         }
 
-        function shareResultAsImage() { const t = dict[currentLang]; const isAr = currentLang === 'ar'; const singleCap = parseFloat(document.getElementById('capacityInput').value) || 0; const battCount = parseInt(document.getElementById('batteryCountInput').value, 10) || 0; const panelWatts = parseInt(document.getElementById('panelInput').value, 10) || 0; const sunHours = parseFloat(document.getElementById('sunHoursInput').value) || 0; const unit = document.getElementById('unitValue').value; const unitDisp = unit === 'kwh' ? 'kWh' : unit === 'wh' ? 'Wh' : 'Ah'; const voltage = parseFloat(document.getElementById('voltageValue').value) || 48; const effVal = document.getElementById('efficiencyValue').value || '85%'; const dodVal = document.getElementById('dodValue').value || '100%'; const panelsNum = document.getElementById('panelsOutput').innerText || '0'; const panelsWord = document.querySelector('[data-i18n="panelsWord"]').innerText || ''; const cards = document.querySelectorAll('#detailsOutput .glass-card'); if (cards.length < 3) return; const r1Label = cards[0].children[0].innerText; const r1Val = cards[0].children[1].innerText; const r2Label = cards[1].children[0].innerText; const r2Val = cards[1].children[1].innerText; const r3Label = cards[2].children[0].innerText; const r3Val = cards[2].children[1].innerText; const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 1150; const ctx = canvas.getContext('2d'); ctx.direction = isAr ? 'rtl' : 'ltr'; function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); } const bg = ctx.createLinearGradient(0, 0, 0, 1150); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e293b'); ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1150); rr(24, 24, 852, 1102, 30); ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 3; ctx.stroke(); rr(54, 54, 792, 140, 22); ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fill(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 2; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px Tahoma, Arial, sans-serif'; ctx.fillText(t.appTitle, 450, 114); ctx.fillStyle = '#bae6fd'; ctx.font = '600 21px Tahoma, Arial, sans-serif'; ctx.fillText(t.appSubtitle, 450, 162); rr(54, 222, 792, 415, 26); ctx.fillStyle = 'rgba(15, 23, 42, 0.9)'; ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = '#94a3b8'; ctx.font = '600 24px Tahoma, Arial, sans-serif'; ctx.fillText(t.resultLabel, 450, 274); ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 78px "Chakra Petch", Arial, sans-serif'; ctx.fillText((isAr ? '\u200F' : '') + panelsNum + ' ' + panelsWord, 450, 366); const rows = [[r1Label, r1Val], [r2Label, r2Val], [r3Label, r3Val]]; rows.forEach((row, idx) => { const ry = 408 + (idx * 68); rr(84, ry, 732, 56, 14); ctx.fillStyle = 'rgba(30, 41, 59, 0.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.font = '600 21px Tahoma, Arial, sans-serif'; ctx.fillStyle = '#e2e8f0'; ctx.textAlign = isAr ? 'right' : 'left'; ctx.fillText(row[0], isAr ? 792 : 108, ry + 35); ctx.font = 'bold 23px "Chakra Petch", Arial, sans-serif'; ctx.fillStyle = '#ffffff'; ctx.textAlign = isAr ? 'left' : 'right'; ctx.fillText((isAr ? '\u200F' : '') + row[1], isAr ? 108 : 792, ry + 35); }); const specs = [[t.imgVoltLabel, voltage + ' V'], [t.imgCapLabel, singleCap + ' ' + unitDisp + ' × ' + battCount], [t.imgPanelLabel, panelWatts + ' W'], [t.imgSunLabel, sunHours + ' h'], [t.imgEffLabel, effVal], [t.imgDodLabel, dodVal]]; specs.forEach((sp, i) => { const col = i % 2; const rIdx = Math.floor(i / 2); const bx = col === 0 ? 54 : 462; const by = 666 + (rIdx * 108); rr(bx, by, 384, 94, 16); ctx.fillStyle = 'rgba(15, 23, 42, 0.7)'; ctx.fill(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillStyle = '#94a3b8'; ctx.font = '600 19px Tahoma, Arial, sans-serif'; ctx.fillText(sp[0], bx + 192, by + 34); ctx.direction = 'ltr'; ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 25px Arial, sans-serif'; ctx.fillText(sp[1], bx + 192, by + 72); ctx.direction = isAr ? 'rtl' : 'ltr'; }); ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(54, 1015); ctx.lineTo(846, 1015); ctx.stroke(); ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 24px Arial, sans-serif'; ctx.fillText('⚡ panels.solartoolspro.com', 450, 1062); const today = new Date().toISOString().slice(0, 10); ctx.fillStyle = '#64748b'; ctx.font = '600 17px Arial, sans-serif'; ctx.fillText(today, 450, 1096); canvas.toBlob(async function(blob) { if (!blob) return; const file = new File([blob], 'Solar-Panels-Result.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: t.appTitle, text: t.appTitle + ' - https://panels.solartoolspro.com' }); return; } catch (err) { if (err && err.name === 'AbortError') return; } } const dataUrl = canvas.toDataURL('image/png'); if (window.__lastShareBlobUrl) { URL.revokeObjectURL(window.__lastShareBlobUrl); window.__lastShareBlobUrl = null; } const dlUrl = window.location.protocol.startsWith('http') ? (window.__lastShareBlobUrl = URL.createObjectURL(blob)) : dataUrl; const imgEl = document.getElementById('generatedResultImg'); const dlEl = document.getElementById('downloadResultLink'); if (imgEl) imgEl.src = dataUrl; if (dlEl) { dlEl.href = dlUrl; dlEl.download = 'Solar-Panels-Result.png'; } const modalEl = document.getElementById('imgPreviewModal'); if (modalEl) modalEl.classList.add('active'); }, 'image/png'); } function openUpdateStore() {
+        function shareResultAsImage() { if (window.__isSharingImg) return; window.__isSharingImg = true; const _sb = document.getElementById('shareResultBtn'); if (_sb) _sb.disabled = true; const _resetShare = () => { window.__isSharingImg = false; if (_sb) _sb.disabled = false; }; const t = dict[currentLang]; const isAr = currentLang === 'ar'; const singleCap = parseFloat(document.getElementById('capacityInput').value) || 0; const battCount = parseInt(document.getElementById('batteryCountInput').value, 10) || 0; const panelWatts = parseInt(document.getElementById('panelInput').value, 10) || 0; const sunHours = parseFloat(document.getElementById('sunHoursInput').value) || 0; const unit = document.getElementById('unitValue').value; const unitDisp = unit === 'kwh' ? 'kWh' : unit === 'wh' ? 'Wh' : 'Ah'; const voltage = parseFloat(document.getElementById('voltageValue').value) || 48; const effNumRaw = parseFloat((document.getElementById('efficiencyValue').value || '').replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/[^\d.]/g, '')); const effVal = (!isNaN(effNumRaw) && effNumRaw >= 10 && effNumRaw <= 100 ? effNumRaw : 85) + '%'; const dodNumRaw = parseFloat((document.getElementById('dodValue').value || '').replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/[^\d.]/g, '')); const dodVal = (!isNaN(dodNumRaw) && dodNumRaw > 0 && dodNumRaw <= 100 ? dodNumRaw : 100) + '%'; const panelsNum = document.getElementById('panelsOutput').innerText || '0'; const panelsWord = document.querySelector('[data-i18n="panelsWord"]').innerText || ''; const cards = document.querySelectorAll('#detailsOutput .glass-card'); if (cards.length < 3) { _resetShare(); return; } const r1Label = cards[0].children[0].innerText; const r1Val = cards[0].children[1].innerText; const r2Label = cards[1].children[0].innerText; const r2Val = cards[1].children[1].innerText; const r3Label = cards[2].children[0].innerText; const r3Val = cards[2].children[1].innerText; const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 1150; const ctx = canvas.getContext('2d'); ctx.direction = isAr ? 'rtl' : 'ltr'; function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); } const bg = ctx.createLinearGradient(0, 0, 0, 1150); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e293b'); ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 1150); rr(24, 24, 852, 1102, 30); ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 3; ctx.stroke(); rr(54, 54, 792, 140, 22); ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.fill(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 2; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px Tahoma, Arial, sans-serif'; ctx.fillText(t.appTitle, 450, 114); ctx.fillStyle = '#bae6fd'; ctx.font = '600 21px Tahoma, Arial, sans-serif'; ctx.fillText(t.appSubtitle, 450, 162); rr(54, 222, 792, 415, 26); ctx.fillStyle = 'rgba(15, 23, 42, 0.9)'; ctx.fill(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = '#94a3b8'; ctx.font = '600 24px Tahoma, Arial, sans-serif'; ctx.fillText(t.resultLabel, 450, 274); ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 78px "Chakra Petch", Arial, sans-serif'; ctx.fillText((isAr ? '\u200F' : '') + panelsNum + ' ' + panelsWord, 450, 366); const rows = [[r1Label, r1Val], [r2Label, r2Val], [r3Label, r3Val]]; rows.forEach((row, idx) => { const ry = 408 + (idx * 68); rr(84, ry, 732, 56, 14); ctx.fillStyle = 'rgba(30, 41, 59, 0.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.font = '600 21px Tahoma, Arial, sans-serif'; ctx.fillStyle = '#e2e8f0'; ctx.textAlign = isAr ? 'right' : 'left'; ctx.fillText(row[0], isAr ? 792 : 108, ry + 35, 360); ctx.font = 'bold 23px "Chakra Petch", Arial, sans-serif'; ctx.fillStyle = '#ffffff'; ctx.textAlign = isAr ? 'left' : 'right'; ctx.fillText((isAr ? '\u200F' : '') + row[1], isAr ? 108 : 792, ry + 35, 320); }); const specs = [[t.imgVoltLabel, voltage + ' V'], [t.imgCapLabel, singleCap + ' ' + unitDisp + ' × ' + battCount], [t.imgPanelLabel, panelWatts + ' W'], [t.imgSunLabel, sunHours + ' h'], [t.imgEffLabel, effVal], [t.imgDodLabel, dodVal]]; specs.forEach((sp, i) => { const col = i % 2; const rIdx = Math.floor(i / 2); const bx = isAr ? (col === 0 ? 462 : 54) : (col === 0 ? 54 : 462); const by = 666 + (rIdx * 108); rr(bx, by, 384, 94, 16); ctx.fillStyle = 'rgba(15, 23, 42, 0.7)'; ctx.fill(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillStyle = '#94a3b8'; ctx.font = '600 19px Tahoma, Arial, sans-serif'; ctx.fillText(sp[0], bx + 192, by + 34, 344); ctx.direction = 'ltr'; ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 25px Arial, sans-serif'; ctx.fillText(sp[1], bx + 192, by + 72, 344); ctx.direction = isAr ? 'rtl' : 'ltr'; }); ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(54, 1015); ctx.lineTo(846, 1015); ctx.stroke(); ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 24px Arial, sans-serif'; ctx.fillText('⚡ panels.solartoolspro.com', 450, 1062); const _d = new Date(); const today = _d.getFullYear() + '-' + String(_d.getMonth() + 1).padStart(2, '0') + '-' + String(_d.getDate()).padStart(2, '0'); ctx.fillStyle = '#64748b'; ctx.font = '600 17px Arial, sans-serif'; ctx.fillText(today, 450, 1096); canvas.toBlob(async function(blob) { if (!blob) { _resetShare(); return; } try { const file = new File([blob], 'Solar-Panels-Result.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: t.appTitle, text: t.appTitle + ' - https://panels.solartoolspro.com' }); _resetShare(); return; } } catch (err) { if (err && err.name === 'AbortError') { _resetShare(); return; } } const dataUrl = canvas.toDataURL('image/png'); if (window.__lastShareBlobUrl) { URL.revokeObjectURL(window.__lastShareBlobUrl); window.__lastShareBlobUrl = null; } const dlUrl = window.location.protocol.startsWith('http') ? (window.__lastShareBlobUrl = URL.createObjectURL(blob)) : dataUrl; const imgEl = document.getElementById('generatedResultImg'); const dlEl = document.getElementById('downloadResultLink'); if (imgEl) imgEl.src = dataUrl; if (dlEl) { dlEl.href = dlUrl; dlEl.download = 'Solar-Panels-Result.png'; } const modalEl = document.getElementById('imgPreviewModal'); if (modalEl) modalEl.classList.add('active'); _resetShare(); }, 'image/png'); } function openUpdateStore() {
             document.getElementById('updateModal').classList.remove('active');
             window.open(globalUpdateUrl, '_blank', 'noopener,noreferrer');
         }
@@ -1184,9 +1197,9 @@
     
     <!-- كود تسجيل Service Worker -->
     <script>
-        if ('serviceWorker' in navigator) {
+        if (!window.__appBlocked && 'serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=update15')
+                navigator.serviceWorker.register('sw.js?v=update16')
                     .then(registration => {
                         console.log('SW Registered successfully');
                     })
