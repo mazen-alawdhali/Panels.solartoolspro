@@ -1166,7 +1166,7 @@
         if (!window.__appBlocked) { loadFromStorage();
         applyLanguage();
         setTimeout(() => { updateVisitorCount(); }, 400);
-        setTimeout(() => { checkAppVersion(); }, 800); }
+        if (new URLSearchParams(window.location.search).has('apk_ver')) setTimeout(() => { checkAppVersion(); }, 800); }
 
         const urlParams = new URLSearchParams(window.location.search); const CURRENT_VERSION_CODE = parseInt(urlParams.get('apk_ver')) || 999;
         let globalUpdateUrl = "https://play.google.com/store/apps/details?id=com.mazen.Solar.Panel.Calc";
